@@ -58,6 +58,11 @@ loadAnimals();
 
 // TODO 3: Write toggleAdoption(animal).
 
+function toggleAdoption(animal)
+{
+
+};
+
 // ------------------------------------
 // Filter, Sort, and Count
 // ------------------------------------
@@ -85,7 +90,8 @@ loadAnimals();
 				<p v-else-if="error" class="error-message">{{ error }}</p>
 				<p v-else-if="animals.length === 0">No animals found.</p>
 				<div v-else>
-					<AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal" />
+					<AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal"
+					   @toggle="toggleAdoption(animal)"/>
 				</div>
 			</div>
 		</section>

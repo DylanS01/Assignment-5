@@ -214,7 +214,7 @@ Each card becomes its own component. App passes it one animal as a **prop**.
 **Check:** the board shows eight cards that look like Assignment 4, with
 adopted animals grayed out and the arrival dates from the table below. The
 number of days depends on today's date, so yours will differ from the example.
-The buttons don't work yet.
+The buttons don't work yet. Check X
 
 ### TODO 3: Adopt and return with an event
 
@@ -251,10 +251,10 @@ button was clicked, and App makes the change.
 **Required comment:** in `AnimalCard.vue`, above `defineEmits`, explain why
 the card emits an event instead of changing `animal.adopted` itself. Which
 component owns the data, and what goes wrong if more than one component
-changes it?
+changes it? X
 
 **Check:** Adopt and Return work on every card, and the card's status, button
-text, and gray background change together.
+text, and gray background change together. // Looks ok.
 
 ### TODO 4: Filter, sort, and count
 
