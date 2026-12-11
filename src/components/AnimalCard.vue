@@ -1,4 +1,5 @@
 <script setup>
+import dayjs from 'dayjs';
 defineProps({
 	animal: Object,
 });
@@ -11,5 +12,7 @@ defineProps({
 	<h3>{{ animalData.name }}</h3>
 	<p>{{ animalData.species }}, {{ animalData.age }} years old</p>
 	<p>{{ animalData.adopted ? "Adopted" : "Available" }}</p>
-	<button type="button">Adopt</button>
+	<p>{{ "date of intake: " + (dayjs(animal.intakeDate).format("MMM D, YYYY")) }}</p>
+	<p>{{ "days since intake: " + (dayjs().diff(animal.intakeDate, "day")) }}</p>
+	<button type="button">{{ animal.adopted ? "Return" : "Adopt" }}</button>
 </template>
