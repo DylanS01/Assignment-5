@@ -60,7 +60,7 @@ loadAnimals();
 
 function toggleAdoption(animal)
 {
-
+	animal.adopted = !animal.adopted;
 };
 
 // ------------------------------------
