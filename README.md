@@ -291,7 +291,7 @@ with a **computed property**.
    so filtering doesn't change the count.
 
 4. In the template, change the `v-for` on `<AnimalCard>` to loop over
-   `visibleAnimals` instead of `animals`.
+   `visibleAnimals` instead of `animals`. X
 
 5. Add the count above the list, shown only once the animals have loaded:
 

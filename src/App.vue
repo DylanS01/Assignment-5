@@ -73,7 +73,7 @@ const activeFilter = ref("all");
 const activeSort = ref("default");
 
 const visibleAnimals = computed(() => {
-	let visible = animals.slice();
+	let visible = animals.value.slice();
 	if (activeFilter === "available") {
 		visible = visible.filter((a) => !a.adopted);
 	} else if (activeFilter === "adopted") {
@@ -88,7 +88,7 @@ const visibleAnimals = computed(() => {
 });
 
 const availableCount = computed(() => {
-	const available = animals.filter((a) => !a.adopted);
+	const available = animals.value.filter((a) => !a.adopted);
 	return available.length;
 });
 
@@ -105,6 +105,9 @@ const availableCount = computed(() => {
 			<h2 id="animals-heading">Animals</h2>
 
 			<!-- TODO 4: The available count goes here. -->
+			<p v-if="!loading && !error" id="animal-count">
+				{{ availableCount }} of {{ animals.length }} animals are available for adoption.
+			</p>
 
 			<!-- TODO 4: The AnimalControls component goes here. -->
 
@@ -113,7 +116,7 @@ const availableCount = computed(() => {
 				<p v-else-if="error" class="error-message">{{ error }}</p>
 				<p v-else-if="animals.length === 0">No animals found.</p>
 				<div v-else>
-					<AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal"
+					<AnimalCard v-for="animal in visibleAnimals" :key="animal.id" :animal="animal"
 						@toggle="toggleAdoption(animal)" />
 				</div>
 			</div>
