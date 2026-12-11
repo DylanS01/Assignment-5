@@ -7,6 +7,9 @@ defineProps({
 </script>
 
 <template>
-	<!-- TODO 2: Build one animal's card. See README.md for the markup. -->
 	<article class="animal-card"></article>
+	<h3>{{ animalData.name }}</h3>
+	<p>{{ animalData.species }}, {{ animalData.age }} years old</p>
+	<p>{{ animalData.adopted ? "Adopted" : "Available" }}</p>
+	<button type="button">Adopt</button>
 </template>
