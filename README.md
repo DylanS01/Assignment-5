@@ -149,12 +149,12 @@ App owns the data, so App loads it.
 
 **Check each state:**
 
-- **Loaded:** the eight names appear in the original order.
+- **Loaded:** the eight names appear in the original order. X
 - **Loading:** in DevTools (F12), open the **Network** tab, set throttling to
   **Slow 4G**, and refresh. You should see `Loading animals...` first. Set it
-  back to **No throttling**.
+  back to **No throttling**. X
 - **Error:** temporarily change the path to `"/animal.json"` and refresh. You
-  should see the error message and an error in the console. Change it back.
+  should see the error message and an error in the console. Change it back. X
 
 ### TODO 2: Build the AnimalCard component
 
