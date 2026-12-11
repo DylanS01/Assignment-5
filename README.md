@@ -206,7 +206,7 @@ Each card becomes its own component. App passes it one animal as a **prop**.
    card per animal:
 
    ```html
-   <AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal" />
+   <AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal" /> X
    ```
 
    `:animal="animal"` is the prop: it passes this loop's animal into the card.

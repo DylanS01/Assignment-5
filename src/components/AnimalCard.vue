@@ -9,9 +9,9 @@ defineProps({
 
 <template>
 	<article class="animal-card"></article>
-	<h3>{{ animalData.name }}</h3>
-	<p>{{ animalData.species }}, {{ animalData.age }} years old</p>
-	<p>{{ animalData.adopted ? "Adopted" : "Available" }}</p>
+	<h3>{{ animal.name }}</h3>
+	<p>{{ animal.species }}, {{ animal.age }} years old</p>
+	<p>{{ animal.adopted ? "Adopted" : "Available" }}</p>
 	<p>{{ "date of intake: " + (dayjs(animal.intakeDate).format("MMM D, YYYY")) }}</p>
 	<p>{{ "days since intake: " + (dayjs().diff(animal.intakeDate, "day")) }}</p>
 	<button type="button">{{ animal.adopted ? "Return" : "Adopt" }}</button>
