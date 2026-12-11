@@ -13,34 +13,34 @@ import { ref, computed } from "vue";
 // ------------------------------------
 // App Data
 // ------------------------------------
-   const animals = ref([]);
-   const loading = ref(false);
-   const error = ref("");
+const animals = ref([]);
+const loading = ref(false);
+const error = ref("");
 
 // TODO 1: Create the app's data with ref(): the animals array, loading,
 // and error.
 
 // initially copied from my assignment 4 and modified
 async function loadAnimals() {
-    loading.value = true;
+	loading.value = true;
 	error.value = "";
-    try {
+	try {
 		// await works in an async function to await a response and keep other code on the site functioning simultaneously
-        const response = await fetch("animals.json");
-        if (!(await response).ok) { // if response ok is false, we'll throw the error and status code
-            throw new Error("Failed: " + result.status + ". try refreshing the page");
-        };
-        const returnedAnimals = await response.json();
-        if (returnedAnimals.length === 0) { // if nothing gets returned from the fetch
-            console.error("Error: No animals found");
-        } else {
-            // nothing yet
-        };
-        animals.value = returnedAnimals;
-    } catch (err) { // anything else that could go wrong, log the error message
-        console.error("Something went wrong: " + err.message);
-        error.value = "Sorry, the animals couldn't be loaded. Try refreshing the page."
-    };
+		const response = await fetch("animals.json");
+		if (!(await response).ok) { // if response ok is false, we'll throw the error and status code
+			throw new Error("Failed: " + result.status + ". try refreshing the page");
+		};
+		const returnedAnimals = await response.json();
+		if (returnedAnimals.length === 0) { // if nothing gets returned from the fetch
+			console.error("Error: No animals found");
+		} else {
+			// nothing yet
+		};
+		animals.value = returnedAnimals;
+	} catch (err) { // anything else that could go wrong, log the error message
+		console.error("Something went wrong: " + err.message);
+		error.value = "Sorry, the animals couldn't be loaded. Try refreshing the page."
+	};
 	loading.value = false;
 };
 
@@ -80,7 +80,12 @@ loadAnimals();
 			<!-- TODO 4: The AnimalControls component goes here. -->
 
 			<div id="animal-list" aria-live="polite">
-				<!-- TODO 1: The loading, error, and empty messages, and the animals, go here. -->
+				<p v-if="loading">Loading Animals...</p>
+				<p v-else-if="error" class="error-message">{{ error }}</p>
+				<p v-else-if="animals.length === 0">No animals found.</p>
+				<div v-else>
+					<p v-for="animal in animals" :key="animal.id">{{ animal.name }}</p>
+				</div>
 			</div>
 		</section>
 	</main>
