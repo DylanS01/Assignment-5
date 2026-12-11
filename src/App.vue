@@ -58,8 +58,7 @@ loadAnimals();
 
 // TODO 3: Write toggleAdoption(animal).
 
-function toggleAdoption(animal)
-{
+function toggleAdoption(animal) {
 	animal.adopted = !animal.adopted;
 };
 
@@ -69,6 +68,30 @@ function toggleAdoption(animal)
 
 // TODO 4: Create activeFilter and activeSort, the visibleAnimals and
 // availableCount computed properties, and setFilter() and setSort().
+
+const activeFilter = ref("all");
+const activeSort = ref("default");
+
+const visibleAnimals = computed(() => {
+	let visible = animals.slice();
+	if (activeFilter === "available") {
+		visible = visible.filter((a) => !a.adopted);
+	} else if (activeFilter === "adopted") {
+		visible = visible.filter((a) => a.adopted);
+	}
+	if (activeSort === "name") {
+		visible.sort((a, b) => a.name.localeCompare(b.name));
+	} else if (activeSort === "age") {
+		visible.sort((a, b) => a.age - b.age);
+	}
+	return visible;
+});
+
+const availableCount = computed(() => {
+	const available = animals.filter((a) => !a.adopted);
+	return available.length;
+});
+
 </script>
 
 <template>
@@ -91,7 +114,7 @@ function toggleAdoption(animal)
 				<p v-else-if="animals.length === 0">No animals found.</p>
 				<div v-else>
 					<AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal"
-					   @toggle="toggleAdoption(animal)"/>
+						@toggle="toggleAdoption(animal)" />
 				</div>
 			</div>
 		</section>
