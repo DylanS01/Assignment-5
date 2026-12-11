@@ -311,7 +311,7 @@ with a **computed property**.
 
 **Required comment:** above `visibleAnimals`, explain what replaced
 `updateDisplay()` and why nothing needs to be called after the user adopts an
-animal or changes the filter.
+animal or changes the filter. X
 
 **Check:** temporarily change `ref("all")` to `ref("available")` and refresh.
 Only the four available animals should appear. Change it back.

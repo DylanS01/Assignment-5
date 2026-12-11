@@ -69,19 +69,30 @@ function toggleAdoption(animal) {
 // TODO 4: Create activeFilter and activeSort, the visibleAnimals and
 // availableCount computed properties, and setFilter() and setSort().
 
+function setFilter(filter){
+	activeFilter.value = filter;
+};
+
+function setSort(sort){
+	activeSort.value = sort;
+};
+
 const activeFilter = ref("all");
 const activeSort = ref("default");
 
+// Nothing needs to be called after a user adopts an animal because everything is done through emits.
+// Emits are live and we don't have to refresh anything.
+// Visible animals shows the animals based on the filtering and sort automatically
 const visibleAnimals = computed(() => {
 	let visible = animals.value.slice();
-	if (activeFilter === "available") {
+	if (activeFilter.value === "available") {
 		visible = visible.filter((a) => !a.adopted);
-	} else if (activeFilter === "adopted") {
+	} else if (activeFilter.value === "adopted") {
 		visible = visible.filter((a) => a.adopted);
 	}
-	if (activeSort === "name") {
+	if (activeSort.value === "name") {
 		visible.sort((a, b) => a.name.localeCompare(b.name));
-	} else if (activeSort === "age") {
+	} else if (activeSort.value === "age") {
 		visible.sort((a, b) => a.age - b.age);
 	}
 	return visible;
@@ -114,7 +125,7 @@ const availableCount = computed(() => {
 			<div id="animal-list" aria-live="polite">
 				<p v-if="loading">Loading Animals...</p>
 				<p v-else-if="error" class="error-message">{{ error }}</p>
-				<p v-else-if="animals.length === 0">No animals found.</p>
+				<p v-else-if="animals.length === 0">There are no animals to show.</p>
 				<div v-else>
 					<AnimalCard v-for="animal in visibleAnimals" :key="animal.id" :animal="animal"
 						@toggle="toggleAdoption(animal)" />
