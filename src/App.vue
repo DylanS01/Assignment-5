@@ -132,6 +132,7 @@ const availableCount = computed(() => {
 				<div v-else>
 					<AnimalCard v-for="animal in visibleAnimals" :key="animal.id" :animal="animal"
 						@toggle="toggleAdoption(animal)" />
+						<!-- the toggle event receives an emission and activates our function in this script-->
 				</div>
 			</div>
 		</section>
