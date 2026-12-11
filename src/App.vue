@@ -82,7 +82,7 @@ const activeFilter = ref("all");
 const activeSort = ref("default");
 
 // Nothing needs to be called after a user adopts an animal because everything is done through emits.
-// Emits are live and we don't have to refresh anything.
+// Emits and ref variables are live and we don't have to refresh anything.
 // Visible animals shows the animals based on the filtering and sort automatically
 const visibleAnimals = computed(() => {
 	let visible = animals.value.slice();

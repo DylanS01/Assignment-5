@@ -1,3 +1,27 @@
+# About this project
+
+# How to run:
+# install nodepackagemanager by opening a terminal and doing 'npm install' so that we have the resources the project needs
+# npm lets us run the webpage and make changes in realtime
+# to run the webpage, type in terminal 'npm run dev'
+# Press o + enter to open the live page
+# Additionally, if the dates for the animal cards do not display, the command 'npm install dayjs' may be necessary
+#
+# My component Map
+# Animal cards are responsible for the animals that display on their page and are their own modular instances
+# Animal cards emit events back to App.vue instead of directly changing data. App.vue has on toggle events to react to them.
+# Because we are using 'ref' variables in the project, they are dynamic and live. The page doesn't need a constant refresh.
+#
+# When a user goes to adopt a pet such as Luna, the animal card emits the event to App.vue. App.vue receives this since
+# A toggle listener is hooked up in App.vue at the animalcard reference. The toggle leads to the toggleadoption function
+# which changes the adopted state of that animal. The original animal reference came from sorting the visible animals
+# The visible animals array comes from a function where we sort the original animal data base on filters.
+# The original animal data comes from a loading function where we read the animal json file.
+#
+# Compared to assignment 4, we replaced the updateDisplay function with live ref variables and emits that are more dynamic.
+# Vue allows us a centralized control of our data, modular things like animal cards as well as a live interactive website.
+# I think it's a good tool to use!
+
 # Assignment 5 — Vue Components and Events
 
 You will rebuild the animal adoption board from Assignment 4 in Vue. It will look
