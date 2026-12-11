@@ -495,5 +495,6 @@ git push
 - `README.md` starts with your **About this project** section.
 - If you made the extra credit video, its link is at the top of `App.vue`.
 - Your repository has at least three commits you made.
-#   A s s i g n m e n t - 5  
+#   A s s i g n m e n t - 5 
+ 
  

@@ -13,9 +13,14 @@ import { ref, computed } from "vue";
 // ------------------------------------
 // App Data
 // ------------------------------------
+   const animals = ref([]);
+   const loading = ref(false);
+   const error = ref("");
 
 // TODO 1: Create the app's data with ref(): the animals array, loading,
 // and error.
+
+
 
 // ------------------------------------
 // Load the Animals
