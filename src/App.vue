@@ -10,6 +10,7 @@
 
 import { ref, computed } from "vue";
 import AnimalCard from "./components/AnimalCard.vue";
+import AnimalControls from "./components/AnimalControls.vue";
 
 // ------------------------------------
 // App Data
@@ -69,11 +70,11 @@ function toggleAdoption(animal) {
 // TODO 4: Create activeFilter and activeSort, the visibleAnimals and
 // availableCount computed properties, and setFilter() and setSort().
 
-function setFilter(filter){
+function setFilter(filter) {
 	activeFilter.value = filter;
 };
 
-function setSort(sort){
+function setSort(sort) {
 	activeSort.value = sort;
 };
 
@@ -121,6 +122,8 @@ const availableCount = computed(() => {
 			</p>
 
 			<!-- TODO 4: The AnimalControls component goes here. -->
+
+			<AnimalControls :active-filter="activeFilter" @filter="setFilter" @sort="setSort" />
 
 			<div id="animal-list" aria-live="polite">
 				<p v-if="loading">Loading Animals...</p>
